@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPlate - Sustainable Paper Plates</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/x-icon" href="logo.jpg">
+    <meta name="description" content="EcoPlate is a leading manufacturer of high-quality, eco-friendly paper plates. Explore our range of durable and sustainable disposable plates for all occasions.">
+
+    <!-- Internal CSS starts here -->
+    <style>
+        /* CSS Custom Properties for theme management */
+        :root {
+            --primary-color: #2e7d32; /* A pleasant green */
+            --secondary-color: #e8f5e9; /* Light green background */
+            --accent-color: #ffb300; /* Amber for highlights */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --border-radius: 8px;
+            --font-family-primary: 'Arial', sans-serif;
+            --box-shadow-light: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --box-shadow-medium: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Basic Reset and Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-primary);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--secondary-color);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            margin-bottom: 0.5em;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--box-shadow-medium);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+          
+        }
+
+        .logo:hover {
+           transform: scale(1.1);
+           transition: 0.3;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+        }
+
+        .burger .line {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.7), rgba(46, 125, 50, 0.7)), url('https://via.placeholder.com/1500x800.png?text=Sustainable+Paper+Plates') no-repeat center center/cover;
+            color: var(--text-light);
+            text-align: center;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.2em;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2em;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffd740;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--secondary-color);
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* About Section */
+        #about .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow-light);
+        }
+
+        /* Products Section */
+        #products {
+            text-align: center;
+        }
+
+        .product-filters {
+            margin-bottom: 30px;
+        }
+
+        .product-filters button {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .product-filters button.active,
+        .product-filters button:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow-light);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-medium);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .product-info .details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Contact Section */
+        #contact .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius);
+            font-family: var(--font-family-primary);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+        }
+
+        .contact-info .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background-color: var(--primary-color);
+                position: absolute;
+                top: 65px;
+                left: 0;
+                padding: 10px 0;
+                box-shadow: var(--box-shadow-medium);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 10px 0;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            #about .about-grid,
+            #contact .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-map {
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <!-- Internal CSS ends here -->
+</head>
+<body>
+
+    <header>
+        <div class="container" style="height: 60px;  padding: 0px;">
+            <a href="#" class="logo"><img src="logo.jpg" style="height: 60px; border-radius: 50%;" ></a>
+            <h1 style="color: rgb(12, 230, 238); text-shadow: 2px black;">Eco-Friendly </h1>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="burger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Go Green </h1>
+                <p>High-quality, eco-friendly paper plates manufactured for all your needs. From parties to commercial use, our plates are the perfect choice.</p>
+                <a href="#products" class="btn-primary">View Products</a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container">
+                <h2>Our Story of Sustainability</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>Committed to a Cleaner Planet</h3>
+                        <p>At EcoPlate, we are driven by a simple mission: to provide sustainable alternatives to plastic. Our state-of-the-art manufacturing process uses recycled and responsibly sourced paper to create durable, compostable plates. We believe that small choices can make a big difference, and by choosing EcoPlate, you are contributing to a healthier environment.</p>
+                        <p>Our commitment extends beyond our products to our entire supply chain. We minimize waste and reduce our carbon footprint to ensure our operations are as green as our products.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="pamplate.jpg" alt="Our sustainable manufacturing process">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products">
+            <div class="container">
+                <h2>Our Premium Product Range</h2>
+                <div class="product-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="round">Round</button>
+                    <button class="filter-btn" data-filter="square">Square</button>
+                    <button class="filter-btn" data-filter="designer">Designer</button>
+                </div>
+                <div class="product-grid">
+                    <!-- Product Card 1 -->
+                    <div class="product-card" data-category="round">
+                        <img src="https://m.media-amazon.com/images/I/51U52QDj8mL._SX569_.jpg" alt="Classic Round Paper Plates" style="height: 380px;  ">
+                        <div class="product-info">
+                            <h3>Classic Round Plates</h3>
+                            <p>Sturdy and reliable, perfect for any event.</p>
+                            <div class="details">
+                                <p><strong>Size:</strong> 10 inches</p>
+                                <p><strong>Material:</strong> 100% Recycled Paper</p>
+                                <p><strong>Usage:</strong> Food service, parties</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="product-card" data-category="square">
+                        <img src="https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/6751a53a247f10e34f228ba0/4-800x800.jpg" alt="Elegant Square Paper Plates" style="height: 380px;  ">
+                        <div class="product-info">
+                            <h3>Elegant Square Plates</h3>
+                            <p>Modern design for a premium dining experience.</p>
+                            <div class="details">
+                                <p><strong>Size:</strong> 9 x 9 inches</p>
+                                <p><strong>Material:</strong> Food-Grade Paperboard</p>
+                                <p><strong>Usage:</strong> Catering, restaurants</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div class="product-card" data-category="designer">
+                        <img src="https://m.media-amazon.com/images/I/81BpM5EwHxL.jpg" alt="Floral Designer Paper Plates" style="height: 380px;  ">
+                        <div class="product-info">
+                            <h3>TAPARI Large Disposable Plates</h3>
+                            <p> Strong & Eco-Friendly - 100% Compostable & Biodegradable Heavy Duty Disposable Plates - </p>
+                            <div class="details">
+                                <p><strong>Size:</strong> 9 inches</p>
+                                <p><strong>Pack:</strong> 20 Pack Large Leaf Plates</p>
+                                <p><strong>Usage:</strong> Bulk Party Plates - Sal Leaf</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div class="product-card" data-category="round">
+                        <img src="https://images-cdn.ubuy.co.in/635242eb65e8cc07f166ebb2-100-compostable-7-inch-heavy-duty.jpg" alt="Small Dessert Paper Plates" style="height: 250px;  padding-top: 15px;">
+                        <div class="product-info">
+                            <h3>Heavy-Duty Kraft Paper Plates</h3>
+                            <p>Comfy Package Heavy-Duty Kraft Paper Plates - 125 Pack, 100% Compostable, Biodegradable, Disposable Sugarcane - Brown Unbleached</p>
+                            <div class="details">
+                                <p><strong>Size:</strong> 7 inches</p>
+                                <p><strong>Material:</strong> 100% Recycled Paper</p>
+                                <p><strong>Usage:</strong> Desserts, snacks</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 5 -->
+                    <div class="product-card" data-category="designer">
+                        <img src="https://rukminim2.flixcart.com/image/416/416/xif0q/plate-tray-dish/g/g/u/eco-friendly-natural-disposable-areca-leaf-round-shape-wooden-8-original-imah3hmbqqnv6pbz.jpeg?q=70&crop=false" alt="Abstract Pattern Paper Plates" style="height: 330px; padding-top: 10px;" >
+                        <div class="product-info">
+                            <h3>Abstract Pattern Plates</h3>
+                            <p>Trendy patterns for a modern and stylish look.</p>
+                            <div class="details">
+                                <p><strong>Size:</strong> 9 inches</p>
+                                <p><strong>Material:</strong> Food-Grade Paperboard</p>
+                                <p><strong>Usage:</strong> Parties, casual events</p>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Product Card 6 -->
+
+                     <div class="product-card" data-category="round">
+                        <img src="https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/67338dab4808fb036bf5a674/img_20241112_224651-800x800.jpg" alt="Small Dessert Paper Plates" style="height: 300px;  padding-top: 15px;">
+                        <div class="product-info">
+                            <h3>Green Leaf Shaped Plates</h3>
+                            <p> Compostable and Biodegradable Disposable Plates - Eco-Friendly Party Supplies</p>
+                            <div class="details">
+                                <p><strong>Size:</strong> 9 inches</p>
+                                <p><strong>Material:</strong> 100% Recycled Paper</p>
+                                <p><strong>Usage:</strong> Desserts, snacks</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2>Get in Touch</h2>
+                <div class="contact-grid">
+                    <div class="contact-form">
+                        <h3>Send us a message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Send Message</button>
+                            <p id="form-message" style="margin-top: 15px;"></p>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Our Details</h3>
+                        <p><strong>Address:</strong> Vijjeswaram, East Godavari District, Andhra Pradesh.</p>
+                        <p><strong>Phone:</strong> 9704127076</p>
+                        <p><strong>Phone:</strong> 9553815935</p>
+                        <p><strong>Email:</strong> gogreen@gmail.com</p>
+                        <div class="social-links">
+
+                          <a href="https://www.instagram.com/go_green_eco_/" aria-label="Instagram"><i class="fa-brands fa-instagram"> Instagram......</i></a>
+
+                        </div>
+                        <div class="contact-map" style="margin-top: 30px;">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.284698888062!2d144.9602492153205!3d-37.81734997975147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0x6d9e5f49b49e49c!2sFederation%20Square!5e0!3m2!1sen!2sau!4v1605586616093!5m2!1sen!2sau" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 EcoPlate. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript starts here -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Hamburger menu functionality for mobile responsiveness
+            const burger = document.querySelector('.burger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            burger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                    }
+                });
+            });
+
+            // Product filtering functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const filter = e.target.getAttribute('data-filter');
+
+                    // Update active button state
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    // Filter products
+                    productCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || filter === category) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Contact form submission (example - client-side validation only)
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('form-message');
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Basic validation
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (name === '' || email === '' || message === '') {
+                    formMessage.textContent = 'Please fill out all fields.';
+                    formMessage.style.color = 'red';
+                    return;
+                }
+
+                // Simulating form submission
+                console.log('Form Submitted:', { name, email, message });
+
+                // Clear form and show success message
+                contactForm.reset();
+                formMessage.textContent = 'Thank you for your message! We will get back to you shortly.';
+                formMessage.style.color = 'green';
+            });
+        });
+    </script>
+    <!-- JavaScript ends here -->
+
+</body>
+</html>
